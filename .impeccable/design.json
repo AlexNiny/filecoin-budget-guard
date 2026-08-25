@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-25T04:42:32Z",
+  "title": "Design System: Filecoin Budget Guard",
+  "extensions": {
+    "colorMeta": {
+      "graphite-ground": {
+        "role": "neutral",
+        "displayName": "Graphite Ground",
+        "canonical": "#071013",
+        "tonalRamp": ["oklch(15% 0.012 205)", "oklch(25% 0.012 205)", "oklch(35% 0.012 205)", "oklch(47% 0.012 205)", "oklch(59% 0.012 205)", "oklch(71% 0.012 205)", "oklch(83% 0.012 205)", "oklch(95% 0.012 205)"]
+      },
+      "graphite-surface": {
+        "role": "neutral",
+        "displayName": "Graphite Surface",
+        "canonical": "#0a171b",
+        "tonalRamp": ["oklch(15% 0.016 205)", "oklch(25% 0.016 205)", "oklch(35% 0.016 205)", "oklch(47% 0.016 205)", "oklch(59% 0.016 205)", "oklch(71% 0.016 205)", "oklch(83% 0.016 205)", "oklch(95% 0.016 205)"]
+      },
+      "relay-line": {
+        "role": "neutral",
+        "displayName": "Relay Line",
+        "canonical": "#233b42",
+        "tonalRamp": ["oklch(15% 0.025 210)", "oklch(25% 0.025 210)", "oklch(35% 0.025 210)", "oklch(47% 0.025 210)", "oklch(59% 0.025 210)", "oklch(71% 0.025 210)", "oklch(83% 0.025 210)", "oklch(95% 0.025 210)"]
+      },
+      "relay-line-hot": {
+        "role": "neutral",
+        "displayName": "Hot Relay Line",
+        "canonical": "#3a6068",
+        "tonalRamp": ["oklch(15% 0.035 210)", "oklch(25% 0.035 210)", "oklch(35% 0.035 210)", "oklch(47% 0.035 210)", "oklch(59% 0.035 210)", "oklch(71% 0.035 210)", "oklch(83% 0.035 210)", "oklch(95% 0.035 210)"]
+      },
+      "instrument-text": {
+        "role": "neutral",
+        "displayName": "Instrument Text",
+        "canonical": "#d9eeee",
+        "tonalRamp": ["oklch(15% 0.018 190)", "oklch(25% 0.018 190)", "oklch(35% 0.018 190)", "oklch(47% 0.018 190)", "oklch(59% 0.018 190)", "oklch(71% 0.018 190)", "oklch(83% 0.018 190)", "oklch(95% 0.018 190)"]
+      },
+      "instrument-muted": {
+        "role": "neutral",
+        "displayName": "Instrument Muted",
+        "canonical": "#789298",
+        "tonalRamp": ["oklch(15% 0.02 210)", "oklch(25% 0.02 210)", "oklch(35% 0.02 210)", "oklch(47% 0.02 210)", "oklch(59% 0.02 210)", "oklch(71% 0.02 210)", "oklch(83% 0.02 210)", "oklch(95% 0.02 210)"]
+      },
+      "energized-cyan": {
+        "role": "primary",
+        "displayName": "Energized Cyan",
+        "canonical": "#32dccd",
+        "tonalRamp": ["oklch(15% 0.13 185)", "oklch(25% 0.13 185)", "oklch(35% 0.13 185)", "oklch(47% 0.13 185)", "oklch(59% 0.13 185)", "oklch(71% 0.13 185)", "oklch(83% 0.13 185)", "oklch(95% 0.13 185)"]
+      },
+      "cyan-dim": {
+        "role": "primary",
+        "displayName": "Dimmed Cyan",
+        "canonical": "#17675f",
+        "tonalRamp": ["oklch(15% 0.075 185)", "oklch(25% 0.075 185)", "oklch(35% 0.075 185)", "oklch(47% 0.075 185)", "oklch(59% 0.075 185)", "oklch(71% 0.075 185)", "oklch(83% 0.075 185)", "oklch(95% 0.075 185)"]
+      },
+      "warning-amber": {
+        "role": "secondary",
+        "displayName": "Warning Amber",
+        "canonical": "#ffb454",
+        "tonalRamp": ["oklch(15% 0.16 70)", "oklch(25% 0.16 70)", "oklch(35% 0.16 70)", "oklch(47% 0.16 70)", "oklch(59% 0.16 70)", "oklch(71% 0.16 70)", "oklch(83% 0.16 70)", "oklch(95% 0.16 70)"]
+      },
+      "trip-red": {
+        "role": "tertiary",
+        "displayName": "Trip Red",
+        "canonical": "#ff6072",
+        "tonalRamp": ["oklch(15% 0.19 20)", "oklch(25% 0.19 20)", "oklch(35% 0.19 20)", "oklch(47% 0.19 20)", "oklch(59% 0.19 20)", "oklch(71% 0.19 20)", "oklch(83% 0.19 20)", "oklch(95% 0.19 20)"]
+      },
+      "safe-green": {
+        "role": "tertiary",
+        "displayName": "Safe Green",
+        "canonical": "#83e57d",
+        "tonalRamp": ["oklch(15% 0.15 140)", "oklch(25% 0.15 140)", "oklch(35% 0.15 140)", "oklch(47% 0.15 140)", "oklch(59% 0.15 140)", "oklch(71% 0.15 140)", "oklch(83% 0.15 140)", "oklch(95% 0.15 140)"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Control Surface Display",
+        "purpose": "Page-level control-surface titles."
+      },
+      "title": {
+        "displayName": "Relay Title",
+        "purpose": "Wallet, drawer, and panel titles."
+      },
+      "body": {
+        "displayName": "Operational Body",
+        "purpose": "Chinese explanations and calm evidence-led prose."
+      },
+      "label": {
+        "displayName": "Protocol Label",
+        "purpose": "States, units, section labels, field labels, and identifiers."
+      },
+      "instrument": {
+        "displayName": "Runway Instrument",
+        "purpose": "Singular high-priority numeric readings."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cyan-energy-glow",
+        "value": "0 0 10px rgba(50,220,205,.55)",
+        "purpose": "Confirms an energized toggle, bus, or selected live signal."
+      },
+      {
+        "name": "overlay-separation",
+        "value": "-30px 0 80px rgba(0,0,0,.35)",
+        "purpose": "Separates the configuration drawer from the protected workspace."
+      },
+      {
+        "name": "mobile-rail-separation",
+        "value": "20px 0 50px rgba(0,0,0,.35)",
+        "purpose": "Distinguishes the open navigation rail from the mobile workspace."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-state",
+        "value": "160ms ease",
+        "purpose": "Default hover, border, color, and press response for controls."
+      },
+      {
+        "name": "rail-slide",
+        "value": "200ms ease",
+        "purpose": "Opens and closes the mobile control rail."
+      },
+      {
+        "name": "bus-current",
+        "value": "1400ms linear infinite",
+        "purpose": "Moves dashed current along energized one-line buses."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.001ms 1 iteration",
+        "purpose": "Effectively removes animation and transitions when reduced motion is requested."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "board-stack",
+        "value": "1150px"
+      },
+      {
+        "name": "rail-drawer",
+        "value": "900px"
+      },
+      {
+        "name": "mobile-circuit",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Relay Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The energized action for saving, adding, connecting, or committing a controlled change.",
+      "html": "<button class=\"ds-btn-primary\">SAVE VERSION</button>",
+      "css": ".ds-btn-primary { min-height: 39px; display: inline-flex; align-items: center; justify-content: center; padding: 0 15px; border: 1px solid var(--cyan, #32dccd); background: var(--cyan, #32dccd); color: #031111; cursor: pointer; font: 700 11px SFMono-Regular, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%); transition: background .16s, transform .16s; } .ds-btn-primary:hover { background: #65f4e7; } .ds-btn-primary:focus-visible { outline: 2px solid var(--cyan, #32dccd); outline-offset: 3px; } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Secondary Relay Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A restrained graphite control for simulation, cancellation, and secondary actions.",
+      "html": "<button class=\"ds-btn-secondary\">SIMULATE</button>",
+      "css": ".ds-btn-secondary { min-height: 39px; display: inline-flex; align-items: center; justify-content: center; padding: 0 15px; border: 1px solid var(--line-hot, #3a6068); background: #0b1b1f; color: var(--text, #d9eeee); cursor: pointer; font: 700 11px SFMono-Regular, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%); transition: background .16s, border-color .16s, color .16s, transform .16s; } .ds-btn-secondary:hover { border-color: var(--cyan, #32dccd); color: var(--cyan, #32dccd); background: #0d2428; } .ds-btn-secondary:focus-visible { outline: 2px solid var(--cyan, #32dccd); outline-offset: 3px; } .ds-btn-secondary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Operational Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square graphite entry field with an energized focus rail.",
+      "html": "<label class=\"ds-field\"><span>POLICY NAME</span><input value=\"Balanced Guardian\" /></label>",
+      "css": ".ds-field { display: grid; gap: 8px; color: var(--text, #d9eeee); } .ds-field span { color: #9bb3b7; font: 700 11px SFMono-Regular, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; } .ds-field input { width: 100%; padding: 13px 14px; color: var(--text, #d9eeee); background: var(--ink, #071013); border: 1px solid var(--line, #233b42); border-radius: 0; font: 13px Avenir Next, system-ui, sans-serif; transition: border-color .16s, background .16s; } .ds-field input:hover { border-color: var(--line-hot, #3a6068); } .ds-field input:focus { outline: none; border-color: var(--cyan, #32dccd); background: #09171a; box-shadow: inset 3px 0 0 var(--cyan, #32dccd); } .ds-field input:focus-visible { outline: 2px solid var(--cyan, #32dccd); outline-offset: 3px; }"
+    },
+    {
+      "name": "Active Control Rail Item",
+      "kind": "nav",
+      "description": "The selected rail destination with a cyan bus, icon, label, and directional chevron.",
+      "html": "<a class=\"ds-nav-active\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"/></svg><span>总览</span><b>›</b></a>",
+      "css": ".ds-nav-active { min-height: 45px; display: grid; grid-template-columns: 24px 1fr 14px; align-items: center; padding: 0 10px; color: var(--cyan, #32dccd); background: linear-gradient(90deg, rgba(50,220,205,.11), transparent); border-left: 2px solid var(--cyan, #32dccd); text-decoration: none; font: 13px Avenir Next, system-ui, sans-serif; } .ds-nav-active svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; } .ds-nav-active b { opacity: .4; font: 14px SFMono-Regular, monospace; } .ds-nav-active:hover { color: var(--text, #d9eeee); background: #0b1b1f; } .ds-nav-active:focus-visible { outline: 2px solid var(--cyan, #32dccd); outline-offset: 3px; }"
+    },
+    {
+      "name": "Relay Panel",
+      "kind": "card",
+      "refersTo": "relay-panel",
+      "description": "The flat structural container used for ledgers, workbenches, lists, and system blocks.",
+      "html": "<section class=\"ds-relay-panel\"><header><span class=\"ds-panel-dot\"></span>RUNWAY HISTORY <small>90 DAY RAW SNAPSHOTS</small></header><div><strong>12.4</strong><span>DAYS</span></div></section>",
+      "css": ".ds-relay-panel { min-width: 280px; border: 1px solid var(--line, #233b42); background: rgba(8,21,24,.72); color: var(--text, #d9eeee); } .ds-relay-panel header { min-height: 43px; display: flex; align-items: center; gap: 9px; padding: 0 18px; border-bottom: 1px solid var(--line, #233b42); font: 700 11px SFMono-Regular, Consolas, monospace; letter-spacing: .08em; } .ds-relay-panel header small { margin-left: auto; color: var(--muted, #789298); font: 400 11px SFMono-Regular, Consolas, monospace; } .ds-panel-dot { width: 6px; height: 6px; background: var(--cyan, #32dccd); } .ds-relay-panel > div { padding: 18px; } .ds-relay-panel strong { color: var(--cyan, #32dccd); font: 800 52px/.8 SFMono-Regular, Consolas, monospace; letter-spacing: -.04em; } .ds-relay-panel > div span { margin-left: 8px; color: var(--muted, #789298); font: 700 11px SFMono-Regular, Consolas, monospace; } .ds-relay-panel:hover { border-color: var(--line-hot, #3a6068); } .ds-relay-panel:focus-within { border-color: var(--cyan, #32dccd); }"
+    },
+    {
+      "name": "Critical Severity Tag",
+      "kind": "chip",
+      "refersTo": "status-trip",
+      "description": "An explicit trip-state label for critical, failed, blocked, or skipped evidence.",
+      "html": "<span class=\"ds-severity-critical\">CRITICAL</span>",
+      "css": ".ds-severity-critical { display: inline-flex; width: fit-content; padding: 4px 6px; color: var(--red, #ff6072); background: transparent; border: 1px solid rgba(255,96,114,.35); border-radius: 0; font: 700 11px SFMono-Regular, Consolas, monospace; text-transform: uppercase; } .ds-severity-critical:hover { background: rgba(255,96,114,.07); border-color: var(--red, #ff6072); } .ds-severity-critical:focus-visible { outline: 2px solid var(--cyan, #32dccd); outline-offset: 3px; }"
+    },
+    {
+      "name": "Live Automation Switch",
+      "kind": "custom",
+      "description": "A consequential automation state block that keeps signing impact next to its enabled switch.",
+      "html": "<div class=\"ds-mode\"><span><strong>LIVE AUTOMATION</strong><small>允许签名 depositWithPermit</small></span><button class=\"ds-toggle-on\" aria-label=\"切换自动化\"><i></i></button></div>",
+      "css": ".ds-mode { min-height: 62px; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--text, #d9eeee); border: 1px solid var(--line, #233b42); background: #071316; } .ds-mode strong { display: block; font: 700 11px SFMono-Regular, Consolas, monospace; letter-spacing: .07em; } .ds-mode small { display: block; margin-top: 5px; color: var(--muted, #789298); font: 11px Avenir Next, system-ui, sans-serif; } .ds-toggle-on { width: 48px; height: 25px; padding: 3px; border: 1px solid var(--cyan, #32dccd); background: #0b1b1f; cursor: pointer; } .ds-toggle-on i { display: block; width: 17px; height: 17px; transform: translateX(23px); background: var(--cyan, #32dccd); box-shadow: 0 0 10px rgba(50,220,205,.55); transition: transform .18s, background .18s; } .ds-toggle-on:hover { background: #0d2428; } .ds-toggle-on:focus-visible { outline: 2px solid var(--cyan, #32dccd); outline-offset: 3px; } .ds-toggle-on:active i { transform: translateX(21px); }"
+    },
+    {
+      "name": "Runway Instrument",
+      "kind": "custom",
+      "description": "The dominant protection reading that summarizes runway without detaching it from circuit state.",
+      "html": "<section class=\"ds-runway\"><header>RUNWAY / 可用资金续航</header><strong>12.4<small>DAYS</small></strong><div class=\"ds-runway-scale\"><i></i></div><p>Balanced Guardian 将在连续两次低于 30 天后准备补足。</p></section>",
+      "css": ".ds-runway { min-width: 300px; padding: 25px 28px; color: var(--text, #d9eeee); background: linear-gradient(145deg, rgba(16,41,46,.44), transparent), var(--ink, #071013); border: 1px solid var(--line, #233b42); } .ds-runway header { color: var(--muted, #789298); font: 700 11px SFMono-Regular, Consolas, monospace; letter-spacing: .08em; } .ds-runway > strong { display: block; margin: 22px 0 16px; color: var(--cyan, #32dccd); font: 800 82px/.75 SFMono-Regular, Consolas, monospace; letter-spacing: -.04em; text-shadow: 0 0 34px rgba(50,220,205,.18); } .ds-runway strong small { display: block; margin: 18px 0 0 6px; color: var(--muted, #789298); font: 700 11px SFMono-Regular, Consolas, monospace; letter-spacing: .16em; } .ds-runway-scale { height: 4px; background: #1b3136; } .ds-runway-scale i { display: block; width: 42%; height: 4px; background: linear-gradient(90deg, var(--red, #ff6072) 0 15%, var(--amber, #ffb454) 30%, var(--cyan, #32dccd) 100%); box-shadow: 0 0 9px rgba(50,220,205,.25); transition: width .16s; } .ds-runway p { margin: 23px 0 0; color: #81999e; font: 11px/1.7 Avenir Next, system-ui, sans-serif; } .ds-runway:hover { border-color: var(--line-hot, #3a6068); } .ds-runway:focus-within { border-color: var(--cyan, #32dccd); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Protection Relay Board",
+    "overview": "Filecoin Budget Guard presents budget health as a live protection circuit rather than a collection of detached dashboard cards. The visual world borrows the quiet authority of an electrical substation console: graphite ground, hairline buses, clipped controls, compact instruments, and explicit relay states. Every luminous mark must communicate current, attention, safety, or interruption.\n\nThe experience is dense but not noisy. Money flow, runway, debt, policy logic, Guard state, and automation mode form one explainable operating story. The voice is calm, operational, precise, and evidence-led; consequential actions stay adjacent to Dry-run or Live state, and non-color labels always carry the meaning of status.",
+    "keyCharacteristics": [
+      "Graphite relay-board surfaces with hairline structure and almost no decorative curvature.",
+      "Cyan energized buses, amber policy warnings, red trips, and green confirmed-safe states.",
+      "Condensed display headings paired with monospaced instruments and operational labels.",
+      "A dominant runway instrument supported by wallet-to-Pay one-line diagrams.",
+      "Compact, auditable density with visible state, hierarchy, and protocol evidence."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Has Meaning Rule",
+        "body": "Cyan means energized or actionable, amber means watched or constrained, red means tripped or dangerous, and green means confirmed safe; never use these colors as decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Graphite Majority Rule",
+        "body": "Graphite and neutral linework occupy the overwhelming majority of every surface so signal colors remain legible at a glance.",
+        "section": "colors"
+      },
+      {
+        "name": "The Instrument Test",
+        "body": "If text reports a value, unit, address, protocol state, event type, or machine boundary, set it in the monospaced instrument voice.",
+        "section": "typography"
+      },
+      {
+        "name": "The Operational Minimum Rule",
+        "body": "Operational labels remain readable at 11px or larger; metadata is a control surface, never micro-decoration.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shared Bus Rule",
+        "body": "Related readings belong on one bordered strip or one connected circuit; do not scatter them into isolated rounded cards.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Relay Rule",
+        "body": "Ordinary panels remain flat and bordered; only overlays or energized state may cast light or shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Soft Container Rule",
+        "body": "Do not introduce pill controls or softly rounded cards; curvature belongs only to status lamps and circuit terminals.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do connect money, policy, and safety state through shared linework and explicit topology.",
+      "Do keep Dry-run or Live automation state adjacent to any action that can sign or move funds.",
+      "Do pair every semantic color with a text label, icon, line style, or breaker geometry.",
+      "Do keep protocol identifiers, units, values, and evidence in the monospaced instrument voice.",
+      "Do redraw complex control diagrams for mobile when shrinking would destroy their meaning.",
+      "Do respect visible keyboard focus, WCAG AA contrast, and the reduced-motion fallback."
+    ],
+    "donts": [
+      "Don't turn budget health into a generic grid of rounded dashboard cards.",
+      "Don't use cyan, amber, red, or green as arbitrary decoration or brand confetti.",
+      "Don't hide automation mode, Guard state, debt, or network context behind secondary navigation.",
+      "Don't use shadow to float ordinary surfaces above the relay board.",
+      "Don't shrink operational metadata below the established readable floor.",
+      "Don't imply safety through color alone or present irreversible action without explicit consequence copy."
+    ]
+  }
+}
