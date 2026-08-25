@@ -170,6 +170,8 @@ Desktop operation uses a narrow fixed control rail (214px) beside a fluid worksp
 
 The first viewport centers the wallet-to-Filecoin-Pay single-line diagram and a dominant runway instrument. Summary metrics form a continuous strip above it; trend evidence and recent actions sit below. Wallets, policies, alerts, audit evidence, and system boundaries reuse split workbenches or bordered ledgers rather than generic card mosaics.
 
+The guide route shifts into a reading surface without leaving the relay-board world: a concise project thesis shares the first section with a wallet-to-action circuit, a sticky chapter bus supports wayfinding, sequential setup cells explain activation, and connected operational rows lead directly back into the relevant console pages. Safety constraints and the Guard API example remain explicit evidence, not promotional claims.
+
 At 1150px, the power board stacks and multi-column banks collapse. At 900px, the control rail becomes an off-canvas drawer and split workbenches become single-column. At 640px, padding tightens, summary metrics become two columns, tap targets grow to 44px, and the SVG one-line diagram is deliberately redrawn as a compact mobile circuit instead of merely shrinking.
 
 **The Shared Bus Rule.** Related readings belong on one bordered strip or one connected circuit; do not scatter them into isolated rounded cards.
@@ -233,6 +235,12 @@ The form language is orthogonal, engineered, and diagrammatic. Inputs, panels, s
 - **Placement:** Always visible at the right edge of the sticky topline; the login and boot surfaces carry the same control without moving the primary task.
 - **Behavior:** Chinese and English update immediately, persist in local storage, update the document language, and localize date formatting. Protocol identifiers, addresses, action types, and JSON DSL fields remain English.
 - **Shape:** Two connected 44px targets share one relay border. The active language uses energized cyan fill; the inactive language stays graphite and receives the standard focus treatment.
+
+### Project Guide
+
+- **Structure:** Project overview, sequential quick start, daily operations, safety boundaries, and Guard API integration are readable in one route with anchor navigation.
+- **Wayfinding:** The sticky chapter bus sits below the global topline, while in-product links open wallets, policies, Discord, and audit without breaking the authenticated shell.
+- **Responsive:** The overview circuit redraws from a horizontal bus into a vertical mobile sequence. Setup cells and safety rows collapse to one column without shrinking operational copy.
 
 ### Runway Instrument
 

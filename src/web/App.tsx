@@ -6,11 +6,11 @@ import { GridComponent, MarkLineComponent, TooltipComponent } from "echarts/comp
 import { CanvasRenderer } from "echarts/renderers";
 import {
   Activity, AlertTriangle, ArrowRight, Bell, Bot, Check, ChevronRight, CircleDollarSign,
-  Database, ExternalLink, FileClock, Gauge, KeyRound, LayoutDashboard, LockKeyhole,
+  BookOpen, Database, ExternalLink, FileClock, Gauge, KeyRound, LayoutDashboard, LockKeyhole,
   Menu, Play, Plus, Power, RefreshCcw, Save, Settings, Shield, ShieldAlert, SlidersHorizontal,
   Trash2, WalletCards, Waves, X, Zap,
 } from "lucide-react";
-import { NavLink, Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import { Link, NavLink, Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { I18nProvider, LanguageSwitch, useI18n, type TranslationKey } from "./i18n";
 
 echarts.use([LineChart, GridComponent, MarkLineComponent, TooltipComponent, CanvasRenderer]);
@@ -88,6 +88,7 @@ const navItems = [
   { to: "/discord", label: "navDiscord" as TranslationKey, icon: Bell },
   { to: "/audit", label: "navAudit" as TranslationKey, icon: FileClock },
   { to: "/system", label: "navSystem" as TranslationKey, icon: Settings },
+  { to: "/guide", label: "navGuide" as TranslationKey, icon: BookOpen },
 ];
 
 export function App() {
@@ -159,6 +160,7 @@ function Shell() {
         <Route path="/discord" element={<DiscordPage />} />
         <Route path="/audit" element={<AuditPage />} />
         <Route path="/system" element={<SystemPage />} />
+        <Route path="/guide" element={<GuidePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>
@@ -440,6 +442,88 @@ function SystemPage() {
 
 function SystemBlock({ icon, title, rows, status }: { icon: ReactNode; title: string; rows: string[][]; status: string }) {
   return <section className="system-block"><div className="system-block-head">{icon}<span>{title}</span><i className="pulse-dot" /></div><div>{rows.map(([label, value]) => <p key={label}><span>{label}</span><strong title={value}>{value}</strong></p>)}</div><footer>{status}</footer></section>;
+}
+
+function GuidePage() {
+  const { t } = useI18n();
+  const steps: Array<[TranslationKey, TranslationKey, string?]> = [
+    ["guideStepSetupTitle", "guideStepSetupBody", "npm run setup"],
+    ["guideStepWalletTitle", "guideStepWalletBody", "CALIBRATION_WALLET_*_PRIVATE_KEY"],
+    ["guideStepRunTitle", "guideStepRunBody", "npm run dev"],
+    ["guideStepPolicyTitle", "guideStepPolicyBody"],
+    ["guideStepAutomationTitle", "guideStepAutomationBody"],
+  ];
+  const operations: Array<{ icon: typeof WalletCards; title: TranslationKey; body: TranslationKey; action: TranslationKey; to: string }> = [
+    { icon: WalletCards, title: "guideWalletOpsTitle", body: "guideWalletOpsBody", action: "guideWalletOpsAction", to: "/wallets" },
+    { icon: SlidersHorizontal, title: "guidePolicyOpsTitle", body: "guidePolicyOpsBody", action: "guidePolicyOpsAction", to: "/policies" },
+    { icon: Bell, title: "guideAlertOpsTitle", body: "guideAlertOpsBody", action: "guideAlertOpsAction", to: "/discord" },
+    { icon: FileClock, title: "guideAuditOpsTitle", body: "guideAuditOpsBody", action: "guideAuditOpsAction", to: "/audit" },
+  ];
+  const boundaries: Array<[TranslationKey, TranslationKey, string]> = [
+    ["guideDryRunTitle", "guideDryRunBody", "DRY-RUN"],
+    ["guideCalibrationTitle", "guideCalibrationBody", "314159"],
+    ["guideSecretsTitle", "guideSecretsBody", "ENV ONLY"],
+    ["guideGuardTitle", "guideGuardBody", "FAIL-CLOSED"],
+  ];
+
+  return <main className="page guide-page">
+    <PageHead eyebrow="GUIDE / 07" title={t("guideTitle")} description={t("guideDescription")} actions={<a className="button compact" href="https://docs.filecoin.cloud/core-concepts/filecoin-pay-overview/" target="_blank" rel="noreferrer">{t("guideOfficialDocs")}<ExternalLink size={14} /></a>} />
+
+    <section className="guide-overview" aria-labelledby="guide-overview-title">
+      <div className="guide-thesis">
+        <span className="guide-signal"><i /> FILECOIN ONCHAIN CLOUD / CALIBRATION</span>
+        <h2 id="guide-overview-title">{t("guideOverviewTitle")}</h2>
+        <p>{t("guideOverviewBody")}</p>
+        <div className="guide-capabilities">
+          <span><Activity size={15} /><b>{t("guideCapabilityMonitor")}</b></span>
+          <span><SlidersHorizontal size={15} /><b>{t("guideCapabilityPolicy")}</b></span>
+          <span><Shield size={15} /><b>{t("guideCapabilityGuard")}</b></span>
+        </div>
+      </div>
+      <div className="guide-circuit" role="img" aria-label={t("guideCircuitAria")}>
+        <div className="guide-circuit-node"><span>01</span><strong>WALLET</strong><small>tUSDFC / tFIL</small></div>
+        <i className="guide-bus" />
+        <div className="guide-circuit-node relay"><span>02</span><strong>MONITOR</strong><small>30s + JITTER</small></div>
+        <i className="guide-bus" />
+        <div className="guide-circuit-node policy"><span>03</span><strong>POLICY</strong><small>JSON DSL</small></div>
+        <i className="guide-bus" />
+        <div className="guide-circuit-node safe"><span>04</span><strong>ACTION</strong><small>ALERT / TOP-UP / GUARD</small></div>
+      </div>
+    </section>
+
+    <nav className="guide-index" aria-label={t("guideIndexAria")}>
+      <a href="#quick-start"><Check size={14} />{t("guideQuickStart")}</a>
+      <a href="#daily-operations"><Activity size={14} />{t("guideDailyOperations")}</a>
+      <a href="#safety-boundaries"><ShieldAlert size={14} />{t("guideSafetyBoundaries")}</a>
+      <a href="#guard-api"><KeyRound size={14} />GUARD API</a>
+    </nav>
+
+    <section className="guide-section" id="quick-start">
+      <header><div><h2>{t("guideQuickStart")}</h2><p>{t("guideQuickStartBody")}</p></div><span>SETUP → MONITOR</span></header>
+      <ol className="guide-steps">
+        {steps.map(([title, body, code], index) => <li key={title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{t(title)}</h3><p>{t(body)}</p>{code && <code>{code}</code>}</div></li>)}
+      </ol>
+    </section>
+
+    <section className="guide-section" id="daily-operations">
+      <header><div><h2>{t("guideDailyOperations")}</h2><p>{t("guideDailyOperationsBody")}</p></div><span>OBSERVE → DECIDE → VERIFY</span></header>
+      <div className="guide-operations">
+        {operations.map(({ icon: Icon, title, body, action, to }) => <article key={to}><Icon size={19} /><div><h3>{t(title)}</h3><p>{t(body)}</p></div><Link className="guide-text-link" to={to}>{t(action)}<ArrowRight size={14} /></Link></article>)}
+      </div>
+    </section>
+
+    <section className="guide-section" id="safety-boundaries">
+      <header><div><h2>{t("guideSafetyBoundaries")}</h2><p>{t("guideSafetyBoundariesBody")}</p></div><span>SAFETY CONTRACT</span></header>
+      <div className="guide-boundaries">
+        {boundaries.map(([title, body, state]) => <article key={state}><span>{state}</span><div><h3>{t(title)}</h3><p>{t(body)}</p></div></article>)}
+      </div>
+    </section>
+
+    <section className="guide-api" id="guard-api">
+      <div><div className="section-label"><Shield size={16} /> GUARD API <span>BEARER TOKEN</span></div><h2>{t("guideApiTitle")}</h2><p>{t("guideApiBody")}</p><div className="guide-resource-links"><a href="https://pay.filecoin.cloud/calibration" target="_blank" rel="noreferrer">{t("openExplorer")}<ExternalLink size={14} /></a><a href="https://docs.filecoin.cloud/core-concepts/filecoin-pay-overview/" target="_blank" rel="noreferrer">{t("guideOfficialDocs")}<ExternalLink size={14} /></a></div></div>
+      <pre aria-label={t("guideApiExampleAria")}><code><span>GET</span> /api/v1/guard/wallets/:walletId{"\n"}<i>Authorization:</i> Bearer $GUARD_TOKEN{"\n\n"}{`{\n  "allowed": true,\n  "reason": null,\n  "observedAt": 1756000000000,\n  "expiresAt": 1756000090000,\n  "snapshotId": "..."\n}`}</code></pre>
+    </section>
+  </main>;
 }
 
 function Empty({ text }: { text: string }) { return <div className="empty"><CircleDollarSign size={26} /><p>{text}</p></div>; }

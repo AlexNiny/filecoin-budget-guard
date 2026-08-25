@@ -1,6 +1,7 @@
 {
   "name": "filecoin-budget-guard",
   "version": "0.1.0",
+  "description": "A local-first control plane for monitoring Filecoin Pay runway, enforcing auditable budget policies, issuing alerts, and safely automating Calibration wallet top-ups.",
   "private": true,
   "type": "module",
   "engines": {

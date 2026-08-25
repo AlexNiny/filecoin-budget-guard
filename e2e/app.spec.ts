@@ -28,3 +28,16 @@ test("language switch covers login and authenticated UI and persists", async ({ 
   await page.reload();
   await expect(page.getByRole("heading", { name: "Budget Protection Single-Line" })).toBeVisible();
 });
+
+test("project guide explains setup, operations, safety, and Guard API in both languages", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("管理员密码").fill(process.env.E2E_ADMIN_PASSWORD ?? "admin");
+  await page.getByRole("button", { name: /连接本地控制面/ }).click();
+  await page.goto("/guide");
+  await expect(page.getByRole("heading", { name: "项目介绍与操作指南" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "快速开始" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "让存储应用在创建新任务前检查预算状态" })).toBeVisible();
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Project Guide" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Safety boundaries" })).toBeVisible();
+});

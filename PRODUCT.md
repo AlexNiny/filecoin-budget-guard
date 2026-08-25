@@ -21,7 +21,7 @@ Filecoin Budget Guard is an explainable control plane for autonomous storage spe
 - Alert Only, Balanced Guardian, and Conservative Treasury templates.
 - Discord alerts, `depositWithPermit()` runway top-ups, and Guard allow/block state.
 - Dry-run by default; automation requires an explicit administrator action.
-- Chinese/English WebUI with a persistent top-level language switch and English protocol identifiers, plus REST API, scheduler, SQLite, and static assets in one Node process.
+- Chinese/English WebUI with a persistent top-level language switch, English protocol identifiers, and an integrated bilingual project and operations guide, plus REST API, scheduler, SQLite, and static assets in one Node process.
 - Secrets remain in environment variables and are never returned by the UI/API.
 
 ## Constraints and Non-goals
