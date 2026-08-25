@@ -1,13 +1,21 @@
 import { Synapse } from "@filoz/synapse-sdk";
 import { calibration } from "@filoz/synapse-core/chains";
-import { createPublicClient, getAddress, http, isAddress, type Address, type Hash, type Hex } from "viem";
+import { createPublicClient, custom, getAddress, http, isAddress, type Address, type Hash, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { MAX_UINT256 } from "../shared/amount.js";
 import { config, resolveSecret } from "./config.js";
 import type { SnapshotInput, WalletRow } from "./repository.js";
 
-const transport = http(config.rpcUrl, { timeout: 15_000, retryCount: 2 });
-export const publicClient = createPublicClient({ chain: calibration, transport });
+const httpTransport = http(config.rpcUrl, { timeout: 15_000, retryCount: 2 });
+export const publicClient = createPublicClient({ chain: calibration, transport: httpTransport });
+
+// Synapse treats an address-only account as a JSON-RPC account and requires an
+// EIP-1193 custom transport for it. Route that transport through the same
+// explicitly configured HTTP client so reads and signed writes share one RPC.
+const synapseTransport = custom({
+  request: async ({ method, params }: { method: string; params?: unknown }) =>
+    publicClient.transport.request({ method, params } as never),
+}, { key: "filecoin-budget-guard-rpc", name: "Filecoin Budget Guard RPC", retryCount: 2 });
 
 export function normalizeAddress(value: string): Address {
   if (!isAddress(value)) throw new Error("Invalid Filecoin EVM address");
@@ -22,11 +30,11 @@ export function validatePrivateKeyReference(address: string, reference?: string 
   return { configured: true, matches: getAddress(derived) === getAddress(address) };
 }
 
-function readSynapse(address: Address) {
+export function createReadOnlySynapse(address: Address) {
   return Synapse.create({
     account: address,
     chain: calibration,
-    transport,
+    transport: synapseTransport,
     source: "filecoin-budget-guard",
   });
 }
@@ -40,14 +48,14 @@ function signingSynapse(wallet: WalletRow) {
   if (getAddress(account.address) !== getAddress(wallet.address)) {
     throw new Error("Configured private key does not match the expected wallet address");
   }
-  return Synapse.create({ account, chain: calibration, transport, source: "filecoin-budget-guard" });
+  return Synapse.create({ account, chain: calibration, transport: synapseTransport, source: "filecoin-budget-guard" });
 }
 
 export async function collectAccount(wallet: WalletRow): Promise<SnapshotInput> {
   const chainId = await publicClient.getChainId();
   if (chainId !== config.chainId) throw new Error(`RPC chain ID ${chainId} is not Calibration ${config.chainId}`);
   const address = normalizeAddress(wallet.address);
-  const synapse = readSynapse(address);
+  const synapse = createReadOnlySynapse(address);
   const [summary, walletUsdfc, walletTfil] = await Promise.all([
     synapse.payments.accountSummary(),
     synapse.payments.walletBalance({ token: "USDFC" }),

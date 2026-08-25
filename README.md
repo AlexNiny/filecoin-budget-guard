@@ -39,7 +39,9 @@ CALIBRATION_WALLET_ALPHA_PRIVATE_KEY=0x...
 DISCORD_BUDGET_ALERTS_WEBHOOK=https://discord.com/api/webhooks/...
 ```
 
-然后在 WebUI 中只填写变量名，例如 `CALIBRATION_WALLET_ALPHA_PRIVATE_KEY`。系统会校验派生地址，但 API 永远不会返回私钥或完整 Webhook URL。新钱包始终是 Dry-run；只有在 WebUI 明确确认后才能启用真实自动化。
+启动时，系统会自动扫描 `CALIBRATION_WALLET_*_PRIVATE_KEY`，派生地址，并把尚未接入的钱包写入 SQLite 后立即加入监控。自动导入是幂等的，新钱包名称来自变量中的 `*`，且始终保持 Dry-run；只有在 WebUI 明确确认后才能启用真实自动化。可用 `AUTO_IMPORT_ENV_WALLETS=false` 关闭自动导入。
+
+WebUI 仍可手动创建钱包并只保存变量名引用。系统会校验派生地址，但 API 永远不会返回私钥或完整 Webhook URL。如果同一变量对应的私钥被替换后派生出不同地址，系统会拒绝静默改绑并写入 critical 审计事件。
 
 ## 策略语义
 

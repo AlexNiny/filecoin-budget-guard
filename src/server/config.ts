@@ -13,6 +13,13 @@ function positiveInteger(value: string | undefined, fallback: number): number {
   return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
 }
 
+function booleanValue(value: string | undefined, fallback: boolean): boolean {
+  if (value === undefined) return fallback;
+  return ["1", "true", "yes", "on"].includes(value.trim().toLowerCase());
+}
+
+const nodeEnv = process.env.NODE_ENV ?? "development";
+
 export const config = {
   host: process.env.HOST ?? "127.0.0.1",
   port: positiveInteger(process.env.PORT, 8787),
@@ -22,10 +29,11 @@ export const config = {
   pollIntervalSeconds: positiveInteger(process.env.POLL_INTERVAL_SECONDS, 30),
   snapshotRetentionDays: positiveInteger(process.env.SNAPSHOT_RETENTION_DAYS, 90),
   guardMaxSnapshotAgeSeconds: positiveInteger(process.env.GUARD_MAX_SNAPSHOT_AGE_SECONDS, 90),
+  autoImportEnvWallets: booleanValue(process.env.AUTO_IMPORT_ENV_WALLETS, nodeEnv !== "test"),
   adminPasswordHash: process.env.ADMIN_PASSWORD_HASH ?? "",
   sessionSecret: process.env.SESSION_SECRET ?? "development-session-secret-change-me",
   guardToken: process.env.GUARD_TOKEN ?? "development-guard-token-change-me",
-  nodeEnv: process.env.NODE_ENV ?? "development",
+  nodeEnv,
 };
 
 if (config.chainId !== CALIBRATION_CHAIN_ID) {

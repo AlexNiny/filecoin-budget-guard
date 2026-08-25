@@ -24,11 +24,12 @@ CALIBRATION_RPC_URL=https://api.calibration.node.glif.io/rpc/v1
 POLL_INTERVAL_SECONDS=30
 SNAPSHOT_RETENTION_DAYS=90
 GUARD_MAX_SNAPSHOT_AGE_SECONDS=90
+AUTO_IMPORT_ENV_WALLETS=true
 ADMIN_PASSWORD_HASH='${adminPasswordHash}'
 SESSION_SECRET=${sessionSecret}
 GUARD_TOKEN=${guardToken}
 
-# Wallet keys and Discord webhooks are referenced by name from the WebUI.
+# Matching wallet keys are imported automatically in dry-run mode at startup.
 # CALIBRATION_WALLET_ALPHA_PRIVATE_KEY=0x...
 # DISCORD_BUDGET_ALERTS_WEBHOOK=https://discord.com/api/webhooks/...
 `;

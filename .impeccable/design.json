@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-08-25T04:42:32Z",
+  "generatedAt": "2026-08-25T06:55:00Z",
   "title": "Design System: Filecoin Budget Guard",
   "extensions": {
     "colorMeta": {
@@ -201,6 +201,13 @@
       "description": "A consequential automation state block that keeps signing impact next to its enabled switch.",
       "html": "<div class=\"ds-mode\"><span><strong>LIVE AUTOMATION</strong><small>允许签名 depositWithPermit</small></span><button class=\"ds-toggle-on\" aria-label=\"切换自动化\"><i></i></button></div>",
       "css": ".ds-mode { min-height: 62px; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--text, #d9eeee); border: 1px solid var(--line, #233b42); background: #071316; } .ds-mode strong { display: block; font: 700 11px SFMono-Regular, Consolas, monospace; letter-spacing: .07em; } .ds-mode small { display: block; margin-top: 5px; color: var(--muted, #789298); font: 11px Avenir Next, system-ui, sans-serif; } .ds-toggle-on { width: 48px; height: 25px; padding: 3px; border: 1px solid var(--cyan, #32dccd); background: #0b1b1f; cursor: pointer; } .ds-toggle-on i { display: block; width: 17px; height: 17px; transform: translateX(23px); background: var(--cyan, #32dccd); box-shadow: 0 0 10px rgba(50,220,205,.55); transition: transform .18s, background .18s; } .ds-toggle-on:hover { background: #0d2428; } .ds-toggle-on:focus-visible { outline: 2px solid var(--cyan, #32dccd); outline-offset: 3px; } .ds-toggle-on:active i { transform: translateX(21px); }"
+    },
+    {
+      "name": "Language Switch",
+      "kind": "custom",
+      "description": "A persistent connected relay control for switching the entire interface between Chinese and English.",
+      "html": "<div class=\"ds-language\" role=\"group\" aria-label=\"Switch interface language\"><button>中文</button><button class=\"active\" aria-pressed=\"true\">EN</button></div>",
+      "css": ".ds-language { display: inline-flex; align-items: center; border: 1px solid var(--line, #233b42); background: #071316; } .ds-language button { min-width: 44px; height: 32px; padding: 0 9px; border: 0; border-right: 1px solid var(--line, #233b42); background: transparent; color: var(--muted, #789298); cursor: pointer; font: 700 11px SFMono-Regular, Consolas, monospace; } .ds-language button:last-child { border-right: 0; } .ds-language button:hover { color: var(--text, #d9eeee); background: rgba(50,220,205,.05); } .ds-language button.active { color: var(--ink, #071013); background: var(--cyan, #32dccd); } .ds-language button:focus-visible { outline: 2px solid var(--cyan, #32dccd); outline-offset: 3px; }"
     },
     {
       "name": "Runway Instrument",

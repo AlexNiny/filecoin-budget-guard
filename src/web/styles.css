@@ -85,6 +85,13 @@ textarea { resize: vertical; }
 .button.compact { min-height: 31px; padding: 0 10px; font-size: 10px; }
 .icon-button { display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); background: transparent; cursor: pointer; color: var(--muted); }
 .icon-button:hover { color: var(--cyan); border-color: var(--cyan); background: rgba(50,220,205,.05); }
+.language-switch { display: inline-flex; align-items: center; border: 1px solid var(--line); background: #071316; }
+.language-switch button { min-width: 44px; height: 32px; padding: 0 9px; border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; font: 700 11px var(--mono); letter-spacing: .04em; }
+.language-switch button:last-child { border-right: 0; }
+.language-switch button:hover { color: var(--text); background: rgba(50,220,205,.05); }
+.language-switch button.active { color: var(--ink); background: var(--cyan); }
+.login-language { position: absolute; top: 26px; left: clamp(32px, 5vw, 70px); }
+.boot-language { position: fixed; top: 24px; right: 24px; }
 .form-error { margin-top: 13px; border-left: 2px solid var(--red); padding: 10px 12px; background: rgba(255,96,114,.07); color: #ff9aa7; font-size: 12px; }
 
 .app-shell { min-height: 100vh; }
@@ -112,6 +119,7 @@ textarea { resize: vertical; }
 .topline strong { font-size: 11px; font-weight: 600; }
 .topline-status { margin-left: auto; color: #91aaa9; font-size: 10px; }
 .menu-button { display: none; }
+html[lang="en"] .login-diagram h1 { font-size: clamp(52px, 7.2vw, 112px); }
 
 .page { width: min(1560px, 100%); margin: 0 auto; padding: 34px clamp(20px, 3vw, 52px) 60px; }
 .page-head { min-height: 94px; display: flex; align-items: flex-start; justify-content: space-between; gap: 28px; margin-bottom: 30px; }
@@ -268,7 +276,8 @@ textarea { resize: vertical; }
   .debt-node { grid-column: 3; grid-row: 2; border-color: var(--red); }.debt-node strong { color: var(--red); font-size: 17px; }.runway-node { grid-column: 1 / span 2; grid-row: 3; border-color: var(--cyan); }.runway-node strong { color: var(--cyan); font-size: 28px; }.mobile-guard { grid-column: 3; grid-row: 3; border-color: var(--green); }.mobile-guard strong { color: var(--green); font-size: 13px; }.mobile-guard.blocked { border-color: var(--red); }.mobile-guard.blocked strong { color: var(--red); }
   .event-line { grid-template-columns: 7px 1fr; }.event-line time { display: none; }
   .icon-button { width: 44px; height: 44px; }.menu-button { width: 44px; height: 44px; }
-  .login-diagram { padding: 90px 24px 50px; }.brand-lockup { left: 24px; }.login-diagram h1 { font-size: 52px; }.login-diagram ul { gap: 11px; flex-wrap: wrap; }.login-panel { padding-inline: 24px; }.panel-index { right: 24px; }
+  .login-diagram { padding: 90px 24px 50px; }.brand-lockup { left: 24px; }.login-diagram h1 { font-size: 52px; }.login-diagram ul { gap: 11px; flex-wrap: wrap; }.login-panel { padding-inline: 24px; }.panel-index { right: 24px; }.login-language { left: 24px; }
+  html[lang="en"] .login-diagram h1 { font-size: 44px; }
   .field-grid { grid-template-columns: 1fr; }.config-drawer { padding: 22px 18px; }.wallet-detail { padding: 17px; }.wallet-title { gap: 10px; }.inline-actions { flex-wrap: wrap; justify-content: flex-end; }
   .template-strip { grid-template-columns: 30px 1fr; }.template-strip .button { grid-column: 2; justify-self: start; }.editor-toolbar { display: grid; }.editor-toolbar > div { flex-wrap: wrap; }.editor-toolbar select { width: 100%; }.rule-head { grid-template-columns: 34px 1fr; }.rule-head small { display: none; }.condition-group { grid-template-columns: 1fr; }.action-bus { padding-left: 10px; }
   .webhook-row { grid-template-columns: 8px 1fr auto; padding-block: 10px; }.webhook-row > b { grid-column: 2; }.webhook-row .button { grid-column: 2; justify-self: start; }.webhook-row .icon-button { grid-column: 3; grid-row: 1; }

@@ -15,13 +15,13 @@ Filecoin Budget Guard is an explainable control plane for autonomous storage spe
 ## Confirmed Capabilities
 
 - Calibration only (chain ID `314159`), with configurable RPC endpoint.
-- Wallet configuration via expected address plus environment-variable private-key reference.
+- Automatic dry-run import of `CALIBRATION_WALLET_*_PRIVATE_KEY` variables, plus full WebUI CRUD using expected addresses and environment-variable references.
 - Synapse account monitoring, wallet token balances, 90-day snapshots, health/degraded state, and trend reporting.
 - Versioned JSON policy DSL with nested conditions, consecutive-sample requirements, cooldowns, recovery actions, and simulation.
 - Alert Only, Balanced Guardian, and Conservative Treasury templates.
 - Discord alerts, `depositWithPermit()` runway top-ups, and Guard allow/block state.
 - Dry-run by default; automation requires an explicit administrator action.
-- Chinese WebUI with English protocol identifiers, REST API, scheduler, SQLite, and static assets in one Node process.
+- Chinese/English WebUI with a persistent top-level language switch and English protocol identifiers, plus REST API, scheduler, SQLite, and static assets in one Node process.
 - Secrets remain in environment variables and are never returned by the UI/API.
 
 ## Constraints and Non-goals

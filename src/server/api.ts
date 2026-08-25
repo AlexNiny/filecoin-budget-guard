@@ -44,6 +44,7 @@ import {
   type WebhookRow,
 } from "./repository.js";
 import { MonitorScheduler } from "./scheduler.js";
+import { syncEnvironmentWallets } from "./environment-wallets.js";
 
 const walletInput = z.object({
   name: z.string().trim().min(1).max(80),
@@ -181,6 +182,7 @@ function guardAuthorized(request: FastifyRequest) {
 
 export async function buildApp(scheduler = new MonitorScheduler()) {
   migrateDatabase();
+  if (config.autoImportEnvWallets) syncEnvironmentWallets();
   const app = Fastify({ logger: { level: config.nodeEnv === "test" ? "silent" : "info" }, trustProxy: false });
   await app.register(cookie);
   await app.register(rateLimit, { max: 300, timeWindow: "1 minute" });

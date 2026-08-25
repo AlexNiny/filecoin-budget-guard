@@ -166,7 +166,7 @@ The palette behaves like an energized control circuit: graphite carries the syst
 
 ## Layout
 
-Desktop operation uses a narrow fixed control rail (214px) beside a fluid workspace capped at 1560px. A 52px sticky topline keeps network and circuit state visible, while page content uses responsive horizontal padding and an 18px recurring gap between major relay groups. Surfaces prefer explicit grids, aligned rows, and shared borders over independently floating cards.
+Desktop operation uses a narrow fixed control rail (214px) beside a fluid workspace capped at 1560px. A 52px sticky topline keeps network, circuit state, and the persistent Chinese/English language switch visible, while page content uses responsive horizontal padding and an 18px recurring gap between major relay groups. Surfaces prefer explicit grids, aligned rows, and shared borders over independently floating cards.
 
 The first viewport centers the wallet-to-Filecoin-Pay single-line diagram and a dominant runway instrument. Summary metrics form a continuous strip above it; trend evidence and recent actions sit below. Wallets, policies, alerts, audit evidence, and system boundaries reuse split workbenches or bordered ledgers rather than generic card mosaics.
 
@@ -225,8 +225,14 @@ The form language is orthogonal, engineered, and diagrammatic. Inputs, panels, s
 
 ### Navigation
 
-- **Style:** The 214px rail uses icon, Chinese label, and chevron columns. Default items are muted; hover reveals a graphite surface; active state adds cyan text, a cyan left bus, and a cyan-to-transparent wash.
+- **Style:** The 214px rail uses icon, localized label, and chevron columns. Default items are muted; hover reveals a graphite surface; active state adds cyan text, a cyan left bus, and a cyan-to-transparent wash.
 - **Mobile:** The rail moves off-canvas below 900px, opens from a 44px menu control, and keeps the network badge and exit affordance intact.
+
+### Language Switch
+
+- **Placement:** Always visible at the right edge of the sticky topline; the login and boot surfaces carry the same control without moving the primary task.
+- **Behavior:** Chinese and English update immediately, persist in local storage, update the document language, and localize date formatting. Protocol identifiers, addresses, action types, and JSON DSL fields remain English.
+- **Shape:** Two connected 44px targets share one relay border. The active language uses energized cyan fill; the inactive language stays graphite and receives the standard focus treatment.
 
 ### Runway Instrument
 

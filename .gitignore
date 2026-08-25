@@ -9,3 +9,4 @@ test-results/
 .impeccable/config.local.json
 .impeccable/review/
 .DS_Store
+.idea/
