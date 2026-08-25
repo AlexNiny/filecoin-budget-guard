@@ -52,7 +52,7 @@ type ConditionGroup = { all?: Array<Condition | ConditionGroup>; any?: Array<Con
 type ActionSpec = { type: string; [key: string]: unknown };
 type Webhook = { id: string; name: string; enabled: boolean; secret: { reference: string; configured: boolean } };
 type AuditEvent = { id: string; walletId: string | null; type: string; severity: string; message: string; details: unknown; createdAt: number };
-type ActionRow = { id: string; wallet_id: string; type: string; status: string; amount: string | null; tx_hash: string | null; explorerUrl?: string | null; created_at: number };
+type ActionRow = { id: string; wallet_id: string; rule_id?: string | null; type: string; status: string; amount: string | null; tx_hash: string | null; details?: unknown; explorerUrl?: string | null; created_at: number };
 
 class ApiError extends Error { constructor(public status: number, message: string) { super(message); } }
 
@@ -177,7 +177,7 @@ function Dashboard() {
   const dashboard = useQuery({ queryKey: ["dashboard"], queryFn: () => api<{ summary: Json; wallets: Wallet[]; recentActions: ActionRow[]; recentEvents: AuditEvent[]; demoSeries: number[] | null }>("/dashboard"), refetchInterval: 30_000 });
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = selectedId ? dashboard.data?.wallets.find((wallet) => wallet.id === selectedId) : dashboard.data?.wallets[0];
-  const detail = useQuery({ queryKey: ["wallet", selected?.id], queryFn: () => api<{ wallet: Wallet }>(`/wallets/${selected!.id}`), enabled: Boolean(selected?.id) });
+  const detail = useQuery({ queryKey: ["wallet", selected?.id], queryFn: () => api<{ wallet: Wallet; events: AuditEvent[]; actions: ActionRow[] }>(`/wallets/${selected!.id}`), enabled: Boolean(selected?.id), refetchInterval: 30_000 });
   if (dashboard.isLoading) return <PageLoader />;
   const data = dashboard.data!;
   const summary = data.summary as { walletCount: number; abnormalWallets: number; totalFundsDisplay: string; monthlyRateDisplay: string; minimumRunwayDays: string | null };
@@ -206,6 +206,7 @@ function Dashboard() {
         <p>{demo ? t("demoPolicySummary") : wallet?.activePolicyId ? t("activePolicySummary") : t("noPolicySummary")}</p>
       </div>
     </section>
+    <CanonicalDecisionTimeline wallet={wallet} events={detail.data?.events ?? []} actions={detail.data?.actions ?? []} />
     <section className="dashboard-lower">
       <div className="trend-panel">
         <div className="section-label"><Waves size={16} /> RUNWAY TREND <span>{t("latestSamples")}</span></div>
@@ -218,6 +219,66 @@ function Dashboard() {
       </div>
     </section>
   </main>;
+}
+
+function objectDetails(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : {};
+}
+
+function epochDays(value: unknown) {
+  if (typeof value !== "string" || !/^\d+$/.test(value)) return "—";
+  const hundredths = BigInt(value) * 100n / 2_880n;
+  return `${hundredths / 100n}.${String(hundredths % 100n).padStart(2, "0")}`;
+}
+
+function CanonicalDecisionTimeline({ wallet, events, actions }: { wallet?: Wallet; events: AuditEvent[]; actions: ActionRow[] }) {
+  const { t, formatDateTime } = useI18n();
+  const storage = events.find((event) => event.type === "storage.upload.confirmed");
+  const completed = events.find((event) => event.type === "demo.completed");
+  const entered = events.find((event) => event.type === "demo.phase.entered");
+  const automation = events.find((event) => event.type === "automation.enabled");
+  const dryRun = actions.find((action) => action.type === "filecoinPay.topUpToRunway" && action.status === "dry_run");
+  const confirmed = actions.find((action) => action.type === "filecoinPay.topUpToRunway" && action.status === "confirmed");
+  const storageDetails = objectDetails(storage?.details);
+  const completedDetails = objectDetails(completed?.details);
+  const enteredDetails = objectDetails(entered?.details);
+  const commitHashes = Array.isArray(storageDetails.commitHashes) ? storageDetails.commitHashes.filter((hash): hash is string => typeof hash === "string") : [];
+  const beforeDays = epochDays(completedDetails.beforeRunwayInEpochs);
+  const afterDays = epochDays(completedDetails.afterRunwayInEpochs);
+  const rate = wallet?.latestSnapshot?.display.monthlyRate ?? "—";
+  const hasEvidence = Boolean(storage || dryRun || confirmed || completed);
+  const verified = Boolean(storage && dryRun && automation && confirmed && completed);
+  const thresholdDays = String(enteredDetails.thresholdDays ?? "35");
+  const requiredSamples = String(enteredDetails.consecutiveSamples ?? "2");
+  const steps = [
+    { key: "observe", icon: Activity, title: t("timelineObserve"), state: storage && completed ? "confirmed" : "pending", value: completed ? `${beforeDays}d < ${thresholdDays}d` : `${rate} / MO`, body: t("timelineObserveBody", { rate, samples: dryRun ? requiredSamples : "0", required: requiredSamples }) },
+    { key: "decide", icon: Bot, title: t("timelineDecide"), state: dryRun ? "confirmed" : "pending", value: dryRun ? `${tokenAmount(dryRun.amount, 6)} tUSDFC` : "DRY-RUN", body: t("timelineDecideBody") },
+    { key: "transact", icon: Zap, title: t("timelineTransact"), state: confirmed && automation ? "confirmed" : automation ? "live" : "pending", value: confirmed ? `${tokenAmount(confirmed.amount, 6)} tUSDFC` : automation ? "LIVE" : "WAIT", body: t("timelineTransactBody") },
+    { key: "recover", icon: Check, title: t("timelineRecover"), state: completed ? "confirmed" : "pending", value: completed ? `${afterDays} ${t("days")}` : "—", body: t("timelineRecoverBody") },
+  ];
+  return <section className={cn("decision-evidence", hasEvidence && "has-evidence")} aria-label={t("timelineTitle")}>
+    <header className="decision-evidence-head">
+      <div><h2>{t("timelineTitle")}</h2><p>{t("timelineDescription")}</p></div>
+      <span className={cn("evidence-seal", verified && "verified")}><i />{verified ? t("timelineVerified") : t("timelineAwaiting")}</span>
+    </header>
+    {storage ? <div className="storage-anchor">
+      <span><Database size={16} />{t("timelineStorageAnchor")}</span>
+      <code title={String(storageDetails.pieceCid ?? "")}>{short(String(storageDetails.pieceCid ?? "PieceCID pending"))}</code>
+      <b>{String(storageDetails.copies ? (storageDetails.copies as unknown[]).length : 0)} {t("timelineProviderCopies")}</b>
+      <div>{commitHashes.map((hash, index) => <a key={hash} href={`https://calibration.filfox.info/en/tx/${hash}`} target="_blank" rel="noreferrer">COMMIT {index + 1}<ExternalLink size={12} /></a>)}</div>
+    </div> : <div className="storage-anchor empty-anchor"><Database size={16} /><span>{t("timelineNoStorage")}</span></div>}
+    <div className="decision-flow">
+      {steps.map(({ key, icon: Icon, title, state, value, body }, index) => <article className={cn("decision-step", state)} key={key}>
+        <div className="decision-terminal"><i /><span>{String(index + 1).padStart(2, "0")}</span></div>
+        <div className="decision-step-title"><Icon size={17} /><strong>{title}</strong><span>{state.toUpperCase()}</span></div>
+        <b>{value}</b>
+        <p>{body}</p>
+        {key === "transact" && automation && <div className="automation-evidence"><strong>LIVE AUTOMATION ENABLED</strong><time>{formatDateTime(automation.createdAt)}</time><small>{wallet?.automationEnabled ? t("timelineCurrentLive") : t("timelineCurrentDry")}</small></div>}
+        {key === "transact" && confirmed?.explorerUrl && <a href={confirmed.explorerUrl} target="_blank" rel="noreferrer">{short(confirmed.tx_hash ?? "")}<ExternalLink size={13} /></a>}
+        <time>{key === "observe" && storage ? formatDateTime(storage.createdAt) : key === "decide" && dryRun ? formatDateTime(dryRun.created_at) : key === "transact" && confirmed ? formatDateTime(confirmed.created_at) : key === "recover" && completed ? formatDateTime(completed.createdAt) : "—"}</time>
+      </article>)}
+    </div>
+  </section>;
 }
 
 function Metric({ label, value, unit, tone }: { label: string; value: string; unit: string; tone?: string }) {

@@ -151,6 +151,36 @@ No transaction is sent when tFIL is below the gas reserve, tUSDFC is insufficien
 
 Pending transactions carry persistent idempotency keys. After a restart, the scheduler reconciles pending transaction hashes before creating another top-up.
 
+## Reproduce the Canonical Calibration Demo
+
+Use a dedicated Calibration wallet only. The storage script derives the configured wallet address, refuses non-Calibration chains, previews costs before signing, and caps the preparation deposit at `5 tUSDFC` by default.
+
+```bash
+# Read-only cost preview for two Synapse storage copies
+npm run demo:storage -- preview WALLET_ID
+
+# Prepare Filecoin Pay, upload the canonical 16 KiB artifact, and record its PieceCID and commit transactions
+npm run demo:storage -- run WALLET_ID
+
+# Read the resulting Filecoin Pay rate and runway without signing
+npm run demo:storage -- status WALLET_ID
+```
+
+After a real storage rate is active, the budget script creates a versioned `Balanced Guardian Demo / 35→45` policy. It records two matching Dry-run samples, verifies the calculated amount, explicitly enables Automation, executes one capped `depositWithPermit()` top-up, records recovery samples, and returns the wallet to Dry-run for safe presentation.
+
+```bash
+npm run demo:budget -- WALLET_ID
+```
+
+The live top-up has an additional default hard cap of `0.1 tUSDFC`. Override the preparation or live cap only when intentionally using a dedicated test wallet:
+
+```bash
+DEMO_MAX_PREPARE_DEPOSIT_USDFC=1 npm run demo:storage -- run WALLET_ID
+DEMO_MAX_LIVE_TOPUP_USDFC=0.05 npm run demo:budget -- WALLET_ID
+```
+
+The dashboard renders the evidence from SQLite rather than hardcoded demo values: Synapse storage commits, the low-runway comparison and consecutive samples, the Dry-run amount, the `automation.enabled` event, the confirmed transaction, and the recovered runway must all exist before the loop is marked verified.
+
 ## Guard API
 
 Guard uses an independent Bearer Token and does not accept the administrator session cookie.

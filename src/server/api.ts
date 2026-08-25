@@ -96,6 +96,15 @@ function camelEvent(row: Record<string, unknown>) {
   };
 }
 
+function serializeAction(action: ReturnType<typeof listActions>[number]) {
+  return {
+    ...action,
+    details_json: undefined,
+    details: action.details_json ? JSON.parse(action.details_json) : null,
+    explorerUrl: action.tx_hash ? explorerTransaction(action.tx_hash) : null,
+  };
+}
+
 function serializeSnapshot(snapshot: SnapshotRow | undefined) {
   if (!snapshot) return null;
   const runwayEpochs = BigInt(snapshot.runway_in_epochs);
@@ -241,7 +250,7 @@ export async function buildApp(scheduler = new MonitorScheduler()) {
     const { id } = request.params as { id: string };
     const wallet = getWallet(id);
     if (!wallet) return reply.status(404).send({ error: "wallet_not_found" });
-    return { wallet: serializeWallet(wallet, true), actions: listActions(50, id), events: listEvents(50, id).map(camelEvent) };
+    return { wallet: serializeWallet(wallet, true), actions: listActions(100, id).map(serializeAction), events: listEvents(200, id).map(camelEvent) };
   });
   app.patch("/api/v1/wallets/:id", async (request, reply) => {
     const { id } = request.params as { id: string };
@@ -354,7 +363,7 @@ export async function buildApp(scheduler = new MonitorScheduler()) {
   });
   app.get("/api/v1/actions", async (request) => {
     const query = z.object({ walletId: z.string().optional(), limit: z.coerce.number().int().min(1).max(500).default(100) }).parse(request.query);
-    return { actions: listActions(query.limit, query.walletId).map((action) => ({ ...action, details_json: undefined, details: action.details_json ? JSON.parse(action.details_json) : null, explorerUrl: action.tx_hash ? explorerTransaction(action.tx_hash) : null })) };
+    return { actions: listActions(query.limit, query.walletId).map(serializeAction) };
   });
 
   app.get("/api/v1/dashboard", async () => {
@@ -375,7 +384,7 @@ export async function buildApp(scheduler = new MonitorScheduler()) {
         minimumRunwayDays: minimumRunway === null ? null : formatDecimal(epochsToDaysWad(minimumRunway), 18, 1),
       },
       wallets: walletRows.map((wallet) => serializeWallet(wallet)),
-      recentActions: listActions(8).map((action) => ({ ...action, details_json: undefined, details: action.details_json ? JSON.parse(action.details_json) : null })),
+      recentActions: listActions(8).map(serializeAction),
       recentEvents: listEvents(8).map(camelEvent),
       demoSeries: walletRows.length === 0 ? [42, 39, 35, 31, 26, 19, 12, 7, 4, 18, 38, 45] : null,
     };

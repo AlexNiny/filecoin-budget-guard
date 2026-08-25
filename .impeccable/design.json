@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-08-25T06:55:00Z",
+  "generatedAt": "2026-08-25T07:57:33Z",
   "title": "Design System: Filecoin Budget Guard",
   "extensions": {
     "colorMeta": {
@@ -215,6 +215,14 @@
       "description": "The dominant protection reading that summarizes runway without detaching it from circuit state.",
       "html": "<section class=\"ds-runway\"><header>RUNWAY / 可用资金续航</header><strong>12.4<small>DAYS</small></strong><div class=\"ds-runway-scale\"><i></i></div><p>Balanced Guardian 将在连续两次低于 30 天后准备补足。</p></section>",
       "css": ".ds-runway { min-width: 300px; padding: 25px 28px; color: var(--text, #d9eeee); background: linear-gradient(145deg, rgba(16,41,46,.44), transparent), var(--ink, #071013); border: 1px solid var(--line, #233b42); } .ds-runway header { color: var(--muted, #789298); font: 700 11px SFMono-Regular, Consolas, monospace; letter-spacing: .08em; } .ds-runway > strong { display: block; margin: 22px 0 16px; color: var(--cyan, #32dccd); font: 800 82px/.75 SFMono-Regular, Consolas, monospace; letter-spacing: -.04em; text-shadow: 0 0 34px rgba(50,220,205,.18); } .ds-runway strong small { display: block; margin: 18px 0 0 6px; color: var(--muted, #789298); font: 700 11px SFMono-Regular, Consolas, monospace; letter-spacing: .16em; } .ds-runway-scale { height: 4px; background: #1b3136; } .ds-runway-scale i { display: block; width: 42%; height: 4px; background: linear-gradient(90deg, var(--red, #ff6072) 0 15%, var(--amber, #ffb454) 30%, var(--cyan, #32dccd) 100%); box-shadow: 0 0 9px rgba(50,220,205,.25); transition: width .16s; } .ds-runway p { margin: 23px 0 0; color: #81999e; font: 11px/1.7 Avenir Next, system-ui, sans-serif; } .ds-runway:hover { border-color: var(--line-hot, #3a6068); } .ds-runway:focus-within { border-color: var(--cyan, #32dccd); }"
+    },
+    {
+      "name": "Decision Evidence Timeline",
+      "kind": "custom",
+      "refersTo": "decision-evidence",
+      "description": "A storage-anchored Observe–Decide–Transact–Recover bus that verifies one real policy loop without confusing historical enablement with current automation state.",
+      "html": "<section class=\"ds-decision\" tabindex=\"0\"><header class=\"ds-decision-head\"><div><h2>Verified Decision Loop</h2><p>One Calibration wallet, traced from onchain observation to recovered runway.</p></div><span class=\"ds-seal\"><i></i>ONCHAIN LOOP VERIFIED</span></header><div class=\"ds-storage\"><span>Synapse storage anchor</span><code>bafy…9a3f</code><b>2 PROVIDER COPIES</b><a href=\"#\">COMMIT 1</a></div><div class=\"ds-flow\"><article class=\"ds-step ds-confirmed\"><div class=\"ds-terminal\"><i></i><span>01</span></div><header><strong>Observe</strong><span>CONFIRMED</span></header><b>12.40d &lt; 35d</b><p>Real burn rate 6.82 tUSDFC/month; consecutive samples 2/2.</p><time>08/25 14:12:01</time></article><article class=\"ds-step ds-confirmed\"><div class=\"ds-terminal\"><i></i><span>02</span></div><header><strong>Decide</strong><span>CONFIRMED</span></header><b>5.00 tUSDFC</b><p>Balanced Guardian records the same-value Dry-run without signing.</p><time>08/25 14:12:32</time></article><article class=\"ds-step ds-confirmed\"><div class=\"ds-terminal\"><i></i><span>03</span></div><header><strong>Transact</strong><span>CONFIRMED</span></header><b>5.00 tUSDFC</b><div class=\"ds-automation\"><strong>LIVE AUTOMATION ENABLED</strong><time>08/25 14:13:04</time><small>Current state: safely returned to DRY-RUN after completion</small></div><a href=\"#\">0x71d…0ac9 ↗</a><time>08/25 14:13:19</time></article><article class=\"ds-step ds-confirmed\"><div class=\"ds-terminal\"><i></i><span>04</span></div><header><strong>Recover</strong><span>CONFIRMED</span></header><b>41.00 DAYS</b><p>A fresh sample proves the policy threshold has been cleared.</p><time>08/25 14:13:51</time></article></div></section>",
+      "css": ".ds-decision { color: var(--text, #d9eeee); border: 1px solid var(--line, #233b42); background: rgba(5,15,18,.74); } .ds-decision-head { min-height: 92px; padding: 18px; display: flex; align-items: center; justify-content: space-between; gap: 24px; } .ds-decision-head h2 { margin: 0; font: 700 30px/1 IBM Plex Sans Condensed, sans-serif; letter-spacing: -.025em; } .ds-decision-head p { max-width: 72ch; margin: 10px 0 0; color: var(--muted, #789298); font: 13px/1.55 Avenir Next, system-ui, sans-serif; } .ds-seal { flex: 0 0 auto; min-height: 36px; padding: 0 11px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(131,229,125,.45); color: var(--green, #83e57d); font: 700 11px SFMono-Regular, Consolas, monospace; letter-spacing: .06em; } .ds-seal i { width: 7px; height: 7px; background: var(--green, #83e57d); box-shadow: 0 0 10px rgba(131,229,125,.45); } .ds-storage { min-height: 50px; padding: 0 18px; display: grid; grid-template-columns: auto minmax(120px,1fr) auto auto; align-items: center; gap: 18px; border-top: 1px solid var(--line, #233b42); background: rgba(50,220,205,.035); font: 700 11px SFMono-Regular, Consolas, monospace; } .ds-storage span, .ds-storage a { color: var(--cyan, #32dccd); } .ds-storage code { overflow: hidden; text-overflow: ellipsis; color: var(--text, #d9eeee); } .ds-storage b { color: var(--green, #83e57d); } .ds-storage a, .ds-step a { text-decoration: none; } .ds-flow { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid var(--line, #233b42); } .ds-step { min-width: 0; min-height: 230px; padding: 20px 18px 17px; position: relative; display: flex; flex-direction: column; border-right: 1px solid var(--line, #233b42); } .ds-step:last-child { border-right: 0; } .ds-step::before { content: \"\"; position: absolute; top: 31px; left: 0; right: 0; height: 1px; background: var(--cyan, #32dccd); box-shadow: 0 0 8px rgba(50,220,205,.35); } .ds-step:first-child::before { left: 30px; } .ds-step:last-child::before { right: calc(100% - 30px); } .ds-terminal { height: 23px; position: relative; display: flex; justify-content: space-between; } .ds-terminal i { z-index: 1; width: 9px; height: 9px; margin: 7px 0 0 7px; border: 2px solid var(--cyan, #32dccd); background: var(--ink, #071013); border-radius: 50%; box-shadow: 0 0 9px rgba(50,220,205,.5); } .ds-terminal span, .ds-step header span { color: var(--green, #83e57d); font: 700 11px SFMono-Regular, Consolas, monospace; } .ds-step > header { margin-top: 18px; display: flex; align-items: center; gap: 8px; } .ds-step > header strong { font: 700 17px IBM Plex Sans Condensed, sans-serif; } .ds-step > header span { margin-left: auto; } .ds-step > b { margin-top: 22px; font: 700 22px/1 SFMono-Regular, Consolas, monospace; letter-spacing: -.025em; } .ds-step > p { margin: 12px 0 15px; color: var(--muted, #789298); font: 11px/1.6 Avenir Next, system-ui, sans-serif; } .ds-step > time { margin-top: auto; color: var(--muted, #789298); font: 11px SFMono-Regular, Consolas, monospace; } .ds-automation { margin: 12px 0; padding: 9px 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; border-block: 1px dotted var(--line-hot, #3a6068); font: 11px SFMono-Regular, Consolas, monospace; } .ds-automation strong { color: var(--amber, #ffb454); } .ds-automation small { grid-column: 1/-1; color: var(--muted, #789298); font-size: 11px; line-height: 1.45; } .ds-step a { margin-bottom: 10px; color: var(--cyan, #32dccd); font: 700 11px SFMono-Regular, Consolas, monospace; } .ds-storage a:hover, .ds-step a:hover { color: var(--text, #d9eeee); } .ds-decision:focus-visible, .ds-storage a:focus-visible, .ds-step a:focus-visible { outline: 2px solid var(--cyan, #32dccd); outline-offset: 3px; } @media (max-width: 1150px) { .ds-flow { grid-template-columns: repeat(2,1fr); } .ds-step:nth-child(2) { border-right: 0; } .ds-step:nth-child(n+3) { border-top: 1px solid var(--line, #233b42); } } @media (max-width: 640px) { .ds-decision-head { display: block; } .ds-seal { margin-top: 16px; } .ds-storage { padding: 13px 16px; grid-template-columns: 1fr auto; gap: 10px; } .ds-storage code, .ds-storage a { grid-column: 1/-1; } .ds-flow { grid-template-columns: 1fr; } .ds-step { min-height: 190px; border-right: 0; border-top: 1px solid var(--line, #233b42); } .ds-step:first-child { border-top: 0; } .ds-step::before { top: 0; left: 30px !important; right: auto !important; width: 1px; height: 31px; } .ds-terminal { height: 16px; } .ds-terminal i { margin-top: -5px; } .ds-step > header { margin-top: 12px; } }"
     }
   ],
   "narrative": {
@@ -225,6 +233,7 @@
       "Cyan energized buses, amber policy warnings, red trips, and green confirmed-safe states.",
       "Condensed display headings paired with monospaced instruments and operational labels.",
       "A dominant runway instrument supported by wallet-to-Pay one-line diagrams.",
+      "A continuous Observe–Decide–Transact–Recover evidence bus anchored to verified storage.",
       "Compact, auditable density with visible state, hierarchy, and protocol evidence."
     ],
     "rules": [
@@ -254,6 +263,11 @@
         "section": "layout"
       },
       {
+        "name": "The Causal Bus Rule",
+        "body": "Preserve Observe → Decide → Transact → Recover order and a continuous connector at every breakpoint; reorient the bus rather than replacing the sequence with independent cards.",
+        "section": "layout"
+      },
+      {
         "name": "The Flat Relay Rule",
         "body": "Ordinary panels remain flat and bordered; only overlays or energized state may cast light or shadow.",
         "section": "elevation"
@@ -262,6 +276,11 @@
         "name": "The No Soft Container Rule",
         "body": "Do not introduce pill controls or softly rounded cards; curvature belongs only to status lamps and circuit terminals.",
         "section": "shapes"
+      },
+      {
+        "name": "The Verified Loop Rule",
+        "body": "Award the verified seal only when the same loop contains a storage confirmation, Dry-run action, timestamped automation enablement, confirmed transaction, and completed recovery sample; partial evidence remains awaiting.",
+        "section": "components"
       }
     ],
     "dos": [
@@ -269,6 +288,8 @@
       "Do keep Dry-run or Live automation state adjacent to any action that can sign or move funds.",
       "Do pair every semantic color with a text label, icon, line style, or breaker geometry.",
       "Do keep protocol identifiers, units, values, and evidence in the monospaced instrument voice.",
+      "Do show the threshold comparator and consecutive-sample count together in the Observe stage.",
+      "Do distinguish the timestamped automation-enable event from the current Live or safely returned Dry-run state.",
       "Do redraw complex control diagrams for mobile when shrinking would destroy their meaning.",
       "Do respect visible keyboard focus, WCAG AA contrast, and the reduced-motion fallback."
     ],
@@ -278,7 +299,8 @@
       "Don't hide automation mode, Guard state, debt, or network context behind secondary navigation.",
       "Don't use shadow to float ordinary surfaces above the relay board.",
       "Don't shrink operational metadata below the established readable floor.",
-      "Don't imply safety through color alone or present irreversible action without explicit consequence copy."
+      "Don't imply safety through color alone or present irreversible action without explicit consequence copy.",
+      "Don't mark a decision loop verified unless storage, Dry-run, automation enablement, confirmed transaction, and recovery evidence are all present."
     ]
   }
 }

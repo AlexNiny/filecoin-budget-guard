@@ -19,6 +19,8 @@
     "test:e2e": "playwright test",
     "smoke:read": "tsx scripts/smoke-calibration.ts",
     "smoke:write": "SMOKE_WRITE=1 tsx scripts/smoke-calibration.ts",
+    "demo:storage": "tsx scripts/calibration-demo.ts",
+    "demo:budget": "tsx scripts/run-budget-demo.ts",
     "check": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit"
   },
   "dependencies": {

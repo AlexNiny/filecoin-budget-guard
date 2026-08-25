@@ -77,6 +77,11 @@ components:
     backgroundColor: "{colors.graphite-surface}"
     textColor: "{colors.instrument-text}"
     rounded: "{rounded.none}"
+  decision-evidence:
+    backgroundColor: "{colors.graphite-ground}"
+    textColor: "{colors.instrument-text}"
+    rounded: "{rounded.none}"
+    padding: "18px"
   status-warning:
     backgroundColor: "{colors.graphite-ground}"
     textColor: "{colors.warning-amber}"
@@ -107,6 +112,7 @@ The experience is dense but not noisy. Money flow, runway, debt, policy logic, G
 - Cyan energized buses, amber policy warnings, red trips, and green confirmed-safe states.
 - Condensed display headings paired with monospaced instruments and operational labels.
 - A dominant runway instrument supported by wallet-to-Pay one-line diagrams.
+- A continuous Observe–Decide–Transact–Recover evidence bus anchored to verified storage.
 - Compact, auditable density with visible state, hierarchy, and protocol evidence.
 
 ## Colors
@@ -168,13 +174,17 @@ The palette behaves like an energized control circuit: graphite carries the syst
 
 Desktop operation uses a narrow fixed control rail (214px) beside a fluid workspace capped at 1560px. A 52px sticky topline keeps network, circuit state, and the persistent Chinese/English language switch visible, while page content uses responsive horizontal padding and an 18px recurring gap between major relay groups. Surfaces prefer explicit grids, aligned rows, and shared borders over independently floating cards.
 
-The first viewport centers the wallet-to-Filecoin-Pay single-line diagram and a dominant runway instrument. Summary metrics form a continuous strip above it; trend evidence and recent actions sit below. Wallets, policies, alerts, audit evidence, and system boundaries reuse split workbenches or bordered ledgers rather than generic card mosaics.
+The first viewport centers the wallet-to-Filecoin-Pay single-line diagram and a dominant runway instrument. Summary metrics form a continuous strip above it; the decision-evidence timeline follows as the causal bridge into trend evidence and recent actions. Wallets, policies, alerts, audit evidence, and system boundaries reuse split workbenches or bordered ledgers rather than generic card mosaics.
 
 The guide route shifts into a reading surface without leaving the relay-board world: a concise project thesis shares the first section with a wallet-to-action circuit, a sticky chapter bus supports wayfinding, sequential setup cells explain activation, and connected operational rows lead directly back into the relevant console pages. Safety constraints and the Guard API example remain explicit evidence, not promotional claims.
+
+The decision-evidence timeline preserves one fixed causal order: Observe, Decide, Transact, Recover. Its verified Synapse storage anchor spans the full board above a connected four-stage horizontal bus. At 1150px the stages become a connected two-by-two grid; at 640px the bus turns vertical, preserving order and evidence instead of collapsing into unrelated cards.
 
 At 1150px, the power board stacks and multi-column banks collapse. At 900px, the control rail becomes an off-canvas drawer and split workbenches become single-column. At 640px, padding tightens, summary metrics become two columns, tap targets grow to 44px, and the SVG one-line diagram is deliberately redrawn as a compact mobile circuit instead of merely shrinking.
 
 **The Shared Bus Rule.** Related readings belong on one bordered strip or one connected circuit; do not scatter them into isolated rounded cards.
+
+**The Causal Bus Rule.** Preserve Observe → Decide → Transact → Recover order and a continuous connector at every breakpoint; reorient the bus rather than replacing the sequence with independent cards.
 
 ## Elevation & Depth
 
@@ -242,6 +252,17 @@ The form language is orthogonal, engineered, and diagrammatic. Inputs, panels, s
 - **Wayfinding:** The sticky chapter bus sits below the global topline, while in-product links open wallets, policies, Discord, and audit without breaking the authenticated shell.
 - **Responsive:** The overview circuit redraws from a horizontal bus into a vertical mobile sequence. Setup cells and safety rows collapse to one column without shrinking operational copy.
 
+### Decision Evidence Timeline
+
+- **Structure:** One full-width Synapse storage anchor feeds four connected stages—Observe, Decide, Transact, Recover—inside a single square relay panel. The anchor exposes PieceCID, provider-copy count, and commit links when present.
+- **Observe:** Show the real burn rate, the threshold comparator, and the consecutive-sample count as explicit evidence; a threshold without its sample gate is incomplete.
+- **Decide:** Record the same-value Dry-run outcome and make clear that no signing occurred.
+- **Transact:** Pair the confirmed `depositWithPermit` amount and transaction link with the exact `automation.enabled` timestamp. Historical enablement and current automation state are separate facts; a completed loop may correctly report a safe current Dry-run state.
+- **Recover:** Show the fresh post-transaction runway reading and timestamp that prove the policy threshold was cleared.
+- **Responsive and Language:** Keep four horizontal stages on wide screens, two-by-two at the intermediate breakpoint, and one vertical bus on mobile. Titles and explanations localize between Chinese and English; protocol identifiers, hashes, action names, values, and states remain stable evidence.
+
+**The Verified Loop Rule.** Award the verified seal only when the same loop contains a storage confirmation, Dry-run action, timestamped automation enablement, confirmed transaction, and completed recovery sample; partial evidence remains awaiting.
+
 ### Runway Instrument
 
 The signature instrument pairs an oversized mono day count with a cyan-to-amber-to-red linear scale, a plain-language policy explanation, and a critical red state. It is always visually dominant within the power board and never separated from the money-flow circuit it summarizes.
@@ -262,6 +283,8 @@ The switch lives inside a labeled mode block that says `DRY-RUN` or `LIVE AUTOMA
 - **Do** keep Dry-run or Live automation state adjacent to any action that can sign or move funds.
 - **Do** pair every semantic color with a text label, icon, line style, or breaker geometry.
 - **Do** keep protocol identifiers, units, values, and evidence in the monospaced instrument voice.
+- **Do** show the threshold comparator and consecutive-sample count together in the Observe stage.
+- **Do** distinguish the timestamped automation-enable event from the current Live or safely returned Dry-run state.
 - **Do** redraw complex control diagrams for mobile when shrinking would destroy their meaning.
 - **Do** respect visible keyboard focus, WCAG AA contrast, and the reduced-motion fallback.
 
@@ -273,3 +296,4 @@ The switch lives inside a labeled mode block that says `DRY-RUN` or `LIVE AUTOMA
 - **Don't** use shadow to float ordinary surfaces above the relay board.
 - **Don't** shrink operational metadata below the established readable floor.
 - **Don't** imply safety through color alone or present irreversible action without explicit consequence copy.
+- **Don't** mark a decision loop verified unless storage, Dry-run, automation enablement, confirmed transaction, and recovery evidence are all present.
